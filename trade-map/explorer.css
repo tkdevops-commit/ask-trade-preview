@@ -56,7 +56,7 @@ body { margin: 0; }
 #map-query {
   min-width: 0; min-height: 44px; flex: 1; border: 0; border-radius: 4px;
   padding: 8px 0 8px 13px; background: transparent; color: var(--text-color);
-  font: 400 18px var(--heading-font);
+  font: 500 18px var(--body-font);
 }
 #map-query:focus-visible { outline: 0; }
 :root { --ask-trade-green: #104b49; }
