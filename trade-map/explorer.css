@@ -278,20 +278,3 @@ body:not(.inline-workspace) > .map-page .globe-frame.unfolding {
   aspect-ratio: auto;
 }
 .globe-frame.unfolding canvas { cursor: default; touch-action: auto; }
-
-.ports { position:relative; z-index:2; margin:0 auto 12px; text-align:center; color:#174a47; font:400 13px/1.5 var(--body-font); }
-.port-tools { display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; }
-.port-tools strong { margin-right:8px; font-weight:600; }
-.port-tools select, .port-tools button { font:inherit; color:inherit; background:#f5faf8; border:1px solid #d5e6e1; border-radius:9px; min-height:34px; padding:4px 8px; cursor:pointer; }
-.port-info { margin-top:7px; }
-.port-info a { color:#00675b; }
-.ports small { color:#526966; }
-.port-layer { position:absolute; transform:translate(-50%,-50%); pointer-events:none; z-index:3; }
-.map:not(.flat-map):not(:has(.map-ready)) .port-layer { display:none; }
-.port-layer button { position:absolute; transform:translate(-50%,-50%); background:transparent; padding:0; border:none; width:26px; height:26px; pointer-events:auto; cursor:pointer; animation:port-arrive .55s both; }
-.port-layer button::before { content:""; display:block; margin:auto; width:10px; height:10px; background:#00795e; border:2px solid white; border-radius:100%; box-shadow:0 0 0 5px #00aa8238,0 1px 5px #05493c88; }
-.port-layer button[aria-pressed=true]::before { background:#104b49; box-shadow:0 0 0 4px #4be0b6; }
-.port-layer button:is(:hover,:focus-visible) { z-index:1; }
-.port-layer button:is(:hover,:focus-visible)::after { content:attr(aria-label); position:absolute; bottom:100%; left:50%; transform:translateX(-50%); background:#104b49; color:white; border-radius:8px; padding:6px 10px; width:max-content; max-width:32vw; font:500 12px var(--body-font); }
-@keyframes port-arrive { from { opacity:0; scale:1.8; } to { opacity:1; scale:1; } }
-@media (prefers-reduced-motion:reduce) { .port-layer button { animation:none; } }

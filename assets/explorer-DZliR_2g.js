@@ -1,0 +1,1 @@
+import"./preload-helper-DRvfxHwN.js";import{n as e,t}from"./workspaceTabs-Bwko-mE1.js";e(document,new URL(location.href));var n=t(document.body);window.addEventListener(`hashchange`,()=>n());

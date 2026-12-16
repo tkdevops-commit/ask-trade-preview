@@ -6,7 +6,7 @@ Ask Trade is an interactive platform for exploring global trade, infrastructure 
 
 ## Try the map
 
-Open [Global Trade](https://tkdevops-commit.github.io/ask-trade-preview/trade-map/), enter **Show me all deepwater ports worldwide** and select **Ask Trade**. Choose a marker to see terminal details and the supporting source. The preview uses a sample of ports, so the results do not represent a complete global inventory.
+Open [Global Trade](https://tkdevops-commit.github.io/ask-trade-preview/trade-map/), enter **Australia** and select **Ask Trade** to highlight the country. Try **iron ore** to explore reported exporters in 2024.
 
 ## What this repository contains
 
