@@ -1,12 +1,12 @@
 # Ask Trade
 
-[Visit the Ask Trade website](https://tkdevops-commit.github.io/ask-trade-preview/?v=f097ca9-live)
+[Visit the Ask Trade website](https://tkdevops-commit.github.io/ask-trade-preview/?v=intro-1fp7uBAK)
 
 Ask Trade is an interactive platform for exploring global trade, infrastructure and supply chains. This repository hosts the public preview so visitors can follow development and try features as they become available.
 
 ## Try the map
 
-Open [Global Trade](https://tkdevops-commit.github.io/ask-trade-preview/trade-map/?v=f097ca9-live) and select one agent for a direct answer or two for a discussion. Try **Australia** to highlight a country or **iron ore** to explore reported exporters in 2024.
+Open [Global Trade](https://tkdevops-commit.github.io/ask-trade-preview/trade-map/?v=intro-1fp7uBAK) and select one agent for a direct answer or two for a discussion. Try **Australia** to highlight a country or **iron ore** to explore reported exporters in 2024.
 
 The public preview uses scripted AI examples. It does not connect to live model APIs. The animated routes are illustrative.
 
