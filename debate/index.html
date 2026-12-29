@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy room · Ask Trade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f33;font:15px system-ui,sans-serif;background:#fafcfb;--ink:#123e41;--sea:#007d78}
+body{min-height:100svh;display:flex;flex-direction:column}
+header,footer,.row,.controls,.agents,button,.brand{display:flex;align-items:center}
+header,footer{justify-content:space-between;margin:0 5vw}header{height:78px;border-bottom:1px solid #d5e1dd}
+.brand{font:600 25px Georgia;letter-spacing:-1.4px;gap:10px}.brand img{width:32px;border-radius:50%}
+small,.tag,.cap{font:600 11px system-ui;letter-spacing:1.6px;text-transform:uppercase}
+.tag{color:#426663;background:#e7f1ed;border-radius:30px;padding:9px 14px;letter-spacing:1px}
+main{flex:1;display:grid;grid-template-columns:44% 56%;align-items:center;position:relative;overflow:hidden}
+article{padding:42px 0 42px 5vw;position:relative;z-index:1}
+.cap{color:var(--sea)}h1{font:normal clamp(32px,3.35vw,65px)/1.06 Georgia;letter-spacing:-.045em;margin:18px 0 28px;text-wrap:balance}
+button{cursor:pointer;justify-content:center;gap:8px;border:1px solid #ccdcd8;color:inherit;background:transparent;padding:12px 17px;font:500 14px system-ui;border-radius:28px}
+button:hover{background:#e6f1ee}button:disabled{opacity:.45;cursor:default}button img{width:19px;height:19px}
+.agents{gap:7px;flex-wrap:wrap}.agents button{font-size:13px;padding:9px 13px;background:white}.agents [aria-pressed=true]{border-color:#158e84;box-shadow:0 0 0 3px #158e8412}
+#voice{margin:30px 0 12px;gap:10px;color:#32625e;font-weight:600;font-size:14px}
+.wave{display:flex;align-items:center;height:18px;gap:3px}.wave i{height:15px;width:2px;background:#039b90;animation:beat .65s alternate infinite}.wave i:nth-child(even){animation-delay:-.5s}.wave i:nth-child(3){animation-delay:-.25s}
+@keyframes beat{to{transform:scaleY(.25)}}
+#speech{font:normal clamp(20px,1.72vw,31px)/1.42 Georgia;min-height:7.1em;margin:0;color:#294647}
+#speech span{display:inline-block;animation:arrive .4s both;animation-delay:var(--d)}
+@keyframes arrive{from{opacity:0;transform:translateY(5px)}}
+.controls{gap:8px;flex-wrap:wrap;margin-top:14px}
+.primary,.primary:hover{background:var(--ink);color:white;border-color:var(--ink)}.primary:hover{background:#186365}
+figure{margin:0;position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse,#e2f5f2,transparent 69%)}
+#map{width:100%;height:100%;position:absolute;mask-image:linear-gradient(to right,transparent,#000 15%,#000 94%,transparent)}
+#land{fill:#d6e5e1;stroke:#fff;stroke-width:.7}#land [data-country]{transition:fill 1s}#land [data-country=AUS]{fill:#73bdb1}#land .on{fill:#97ccc5}
+#map text{font:600 10px system-ui;letter-spacing:1px;fill:#153f42;paint-order:stroke;stroke:#f7fffc;stroke-width:2px}
+path.flow{stroke:#008c89;fill:none;stroke-width:1.9;stroke-dasharray:5 4;animation:travel 1s linear infinite;transition:opacity .7s}
+@keyframes travel{to{stroke-dashoffset:-36}}
+#india{stroke:#b16c30}#dots circle{fill:#064f51;stroke:white;stroke-width:1.5px}
+figcaption{position:absolute;bottom:5%;font-size:12px;color:#395e5b;padding:9px 16px;border-radius:30px;background:#ffffffdf;text-align:center}
+footer{display:block;border-top:1px solid #cbdcd8;padding:22px 0 28px}
+.row{gap:10px}.line{flex:1;display:flex;gap:6px;margin:0 15px}.line button{flex:1;display:block;padding:10px 0;border:0;border-radius:0;text-align:left;font-size:12px;color:#57716c;background:none}
+.line button:before{content:"";display:block;height:3px;margin-bottom:10px;background:linear-gradient(to right,#19877c var(--progress,0%),#dce7e4 0)}
+.line button:hover,.line .active{color:#003330;font-weight:700}
+.round{height:43px;width:43px;padding:0;font-size:18px}#clock{font:13px monospace}
+.note{font-size:12px;color:#55716d;margin:13px 0 0}
+.paused .wave i,.paused path.flow{animation-play-state:paused}
+@media(max-width:850px){header{height:60px}.brand{font-size:20px}.brand img{width:26px}.tag{font-size:9px}
+main{display:flex;flex-direction:column;align-items:stretch}article{display:contents}article>*{margin-inline:5vw!important}article>.cap{margin-top:22px}h1{font-size:30px;margin:10px 0 16px}
+figure{order:1;height:clamp(210px,31svh,330px)}#voice,#speech,.controls{order:2}#voice{margin-top:6px}#speech{font-size:19px;min-height:0}.controls{margin-bottom:20px}
+.agents button,button{padding:9px 11px;font-size:12px}.agents button{font-size:12px}.agents{gap:5px}figcaption{bottom:0;font-size:10px}
+footer{padding:10px 0 18px}.line{margin:0 3px;gap:3px}.line button{font-size:0}.line button:before{margin:0}.round{height:34px;width:34px}#clock{font-size:11px}.row{gap:5px}.note{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header><div class="brand"><img src="../earth-poster.webp" alt="">Ask Trade</div><span class="tag">Scripted demo</span></header>
+<main>
+<article>
+<div class="cap">Global Trade &nbsp; / &nbsp; Strategy room</div>
+<h1>Should Australia diversify its iron ore exports beyond China?</h1>
+<div class="agents"><button><img src="../trade-map/providers/openai.svg" alt="">ChatGPT</button><button><img src="../trade-map/providers/claude-color.svg" alt="">Claude</button><button><img src="../trade-map/providers/gemini-color.svg" alt="">Gemini</button></div>
+<div id="voice" class="row"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="speaker"></span></div>
+<p id="speech" aria-live="polite"></p>
+<div class="controls"><button id="challenge">Challenge</button><button id="shock">What if demand falls?</button><button id="end" class="primary">Conclude →</button></div>
+</article>
+<figure>
+<svg id="map" viewBox="640 50 540 450" role="img" aria-label="Illustrative iron ore routes from Western Australia to China and India">
+<defs><pattern id="grid" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".55" fill="#91bcb5"/></pattern></defs>
+<rect x="600" width="640" height="540" fill="url(#grid)"/>
+<g id="land"></g>
+<path id="china" class="flow" d="M972 384 Q1105 235 954 145"/>
+<path id="india" class="flow" d="M972 384 Q824 385 832 219"/>
+<g id="dots"><circle cx="972" cy="384" r="4"/><circle cx="954" cy="145" r="4"/><circle cx="832" cy="219" r="4"/></g>
+<text x="969" y="408">AUSTRALIA</text><text x="899" y="140">CHINA</text><text x="838" y="209">INDIA</text>
+</svg>
+<figcaption id="legend"></figcaption>
+</figure>
+</main>
+<footer><div class="row"><button class="primary round" id="play" aria-label="Pause">Ⅱ</button><button class="round" id="back" aria-label="Previous turn">‹</button><div class="line"></div><button class="round" id="next" aria-label="Next turn">›</button><span id="clock"></span><button class="round" id="reset" aria-label="Restart debate">↻</button></div>
+<p class="note">Illustrative dialogue and routes. No live AI or market data. Select an agent to see their position.</p></footer>
+<script>
+const $=s=>document.querySelector(s),agents=[...document.querySelectorAll('.agents button')];
+const names=['ChatGPT','Claude','Gemini','Ask Trade'];
+const turns=[
+[0,'Opening','Yes, but start small. Keep existing Chinese contracts and offer a trial shipment to an Indian steel mill. That gives exporters another option if demand shifts.',2],
+[1,'Objection','A second destination only helps if a buyer can use the ore. Has that mill confirmed the grade, the price and the volume it would accept?',0],
+[2,'Alternative','Claude’s right about the grade. I’d send samples first, then compare what each buyer pays after freight and handling. A full shipment can wait.',1],
+[0,'Rebuttal','I’d revise my proposal. Ask for a conditional order before booking a vessel. If the sample passes and the margin holds up, send one cargo.',2],
+[3,'Conclusion','Keep existing contracts. Test an Indian buyer with samples and a conditional order. The open question is whether repeat sales would cover the extra cost. Review that after one trial.',2]
+];
+const shock=[
+[3,'Demand shock','Suppose Chinese orders fall 20% next quarter. That’s a hypothetical stress test. Where should the uncommitted cargo go?',0],
+[1,'Objection','A drop in orders makes speed important. An untested buyer may need weeks to approve samples. I would first ask existing customers for firm bids.',0],
+[2,'Alternative','Run both options together. Get prompt bids for available cargo and start qualifying the Indian mill for future shipments. Compare storage costs with the discount for selling now.',2],
+[0,'Rebuttal','Agreed. I’d set a deadline for bids. If the best offer beats the expected return from storing the ore, sell now. Keep the sample trial separate.',2],
+[3,'Conclusion','Separate the immediate sale from the long-term decision. Seek firm bids now, price the cost of waiting and qualify the new buyer in parallel. Avoid assuming India can absorb the shortfall.',2]
+];
+const objections=[
+[1,'Challenge','What if the trial only works at a discount? I’d ask for a minimum price after freight and a written indication of repeat demand before committing a vessel.',1],
+[2,'Challenge','Waiting for certainty also has a cost. Can we test the ore and request bids at the same time, without promising any volume?',2],
+[0,'Challenge','A sample can prove quality, but it won’t prove reliability. What would persuade the buyer to place a second order after the first cargo?',1]
+];
+const replies=[
+[0,'Reply','I’d set the minimum against the best alternative bid, after delivery costs. If the buyer needs a deeper discount, I’d limit the test to samples.',1],
+[1,'Reply','Yes. I’d request bids while the lab runs its tests. My objection is to reserving a ship before the buyer accepts the specification.',2],
+[2,'Reply','Agree on a second-order option in advance. If the first shipment meets the grade and delivery window, the buyer can repeat at an agreed pricing formula.',1]
+];
+let sequence=turns.slice(),i=0,elapsed=0,last=performance.now(),playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,duration,stress=false;
+function show(n){
+ i=Math.max(0,Math.min(sequence.length-1,n));elapsed=0;last=performance.now();
+ const [who,title,words,route]=sequence[i],final=i===sequence.length-1;
+ duration=words.split(' ').length*315+1800;
+ $('#speaker').textContent=names[who]+'  ·  '+title;
+ $('#speech').replaceChildren();
+ words.split(' ').forEach((w,k)=>{const span=document.createElement('span');span.textContent=w;span.style.setProperty('--d',k*38+'ms');$('#speech').append(span,' ')});
+ agents.forEach((b,j)=>b.setAttribute('aria-pressed',who===j));
+ $('#china').style.opacity=route===1?.18:stress?.52:1;
+ $('#india').style.opacity=route===0?.1:1;
+ $('#legend').textContent=['China · Current market','India · Proposed trial','China · Current market     /     India · Proposed trial'][route];
+ for(const [code,j] of [['CHN',0],['IND',1]]) $('#land [data-country='+code+']')?.classList.toggle('on',route===j||route===2);
+ $('.line').replaceChildren(...sequence.map((turn,j)=>{const b=document.createElement('button');b.textContent=turn[1];b.setAttribute('aria-label',names[turn[0]]+' '+turn[1]);b.className=j===i?'active':'';b.onclick=()=>show(j);b.style.setProperty('--progress',j<i?'100%':'0%');return b}));
+ $('#clock').textContent=(i+1)+' / '+sequence.length;
+ $('#back').disabled=!i;$('#next').disabled=final;
+ $('#challenge').disabled=who===3||['Challenge','Reply'].includes(title)||sequence.some(t=>t[1]==='Challenge');
+ $('#end').textContent=final?'Replay ↻':'Conclude →';
+ $('#shock').textContent=stress?'Original scenario':'What if demand falls?';
+ if(final)playing=false;
+ $('.cap').textContent=stress?'Stress test  /  Chinese orders down 20%':'Global Trade  /  Strategy room';
+ sync();
+}
+function sync(){
+ document.body.classList.toggle('paused',!playing);
+ $('#play').textContent=playing?'Ⅱ':'▶';
+ $('#play').setAttribute('aria-label',playing?'Pause':'Play');
+}
+function scenario(value){stress=value;sequence=(stress?shock:turns).slice();playing=true;show(0)}
+agents.forEach((b,j)=>b.onclick=()=>show(sequence.findIndex(t=>t[0]===j&&t[1]!=='Challenge')));
+$('#challenge').onclick=()=>{sequence.splice(i+1,0,objections[sequence[i][0]],replies[sequence[i][0]]);show(i+1)};
+$('#shock').onclick=()=>scenario(!stress);
+$('#end').onclick=()=>i===sequence.length-1?scenario(stress):show(sequence.length-1);
+$('#reset').onclick=()=>scenario(false);
+$('#play').onclick=()=>{if(i===sequence.length-1)return scenario(stress);playing=!playing;sync()};
+$('#next').onclick=()=>show(i+1);$('#back').onclick=()=>show(i-1);
+function tick(now){
+ if(playing&&!document.hidden){elapsed+=Math.min(100,now-last);if(elapsed>=duration)show(i+1)}
+ last=now;$('.active').style.setProperty('--progress',(i===sequence.length-1?100:100*elapsed/duration)+'%');requestAnimationFrame(tick)
+}
+show(0);requestAnimationFrame(tick);
+fetch('../trade-map/world-map.svg').then(r=>r.text()).then(text=>{
+ const svg=new DOMParser().parseFromString(text,'image/svg+xml');
+ $('#land').append(...svg.querySelectorAll('g[data-country]'));
+ $('#land').setAttribute('fill-rule','evenodd');
+ show(i)
+});
+</script></html>

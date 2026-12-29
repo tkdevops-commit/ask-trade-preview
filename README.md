@@ -6,7 +6,9 @@ Ask Trade is an interactive platform for exploring global trade, infrastructure 
 
 ## Try the map
 
-Open [Global Trade](https://tkdevops-commit.github.io/ask-trade-preview/trade-map/), enter **Australia** and select **Ask Trade** to highlight the country. Try **iron ore** to explore reported exporters in 2024.
+Open [Global Trade](https://tkdevops-commit.github.io/ask-trade-preview/trade-map/) and select one agent for a direct answer or two for a discussion. Try **Australia** to highlight a country or **iron ore** to explore reported exporters in 2024.
+
+The public preview uses scripted AI examples. It does not connect to live model APIs. The animated routes are illustrative.
 
 ## What this repository contains
 

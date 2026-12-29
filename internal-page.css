@@ -1,0 +1,12 @@
+body.internal-page { margin:0; min-height:100svh; background:var(--page-color); color:var(--text-color); }
+.internal-page main { width:min(calc(100% - 32px),1080px); margin:0 auto; padding:clamp(38px,8vh,88px) 0 70px; }
+.internal-page .page-kicker { margin:0 0 10px; color:var(--accent-text); font:500 10px var(--body-font); letter-spacing:.14em; text-transform:uppercase; }
+.internal-page h1 { margin:0; font:400 clamp(38px,6vw,66px)/.98 var(--heading-font); letter-spacing:-.035em; }
+.internal-page .page-intro { max-width:620px; margin:18px 0 34px; color:var(--muted-color); font-size:16px; line-height:1.55; }
+.internal-page .content-panel { padding:clamp(18px,3vw,34px); border:1px solid var(--subtle-line); border-radius:10px; background:linear-gradient(135deg,#fff 15%,#f7f4ee 100%); box-shadow:inset 0 1px 0 #fff; }
+.internal-page h2 { margin:0 0 14px; font:400 24px var(--heading-font); }.internal-page h2:not(:first-child){margin-top:34px;}
+.internal-page .content-panel p,.internal-page dd { color:var(--muted-color); line-height:1.55; }
+.internal-page .source { display:grid; gap:5px; padding:15px 0; border-top:1px solid var(--subtle-line); }.internal-page .source:first-child{border-top:0;padding-top:0}.internal-page .source a{color:var(--accent-text);font-weight:600;text-underline-offset:3px}.internal-page dd{margin:0}
+.internal-page form{display:grid;gap:16px}.internal-page label{display:grid;gap:7px;font-size:13px;font-weight:600}.internal-page input,.internal-page select,.internal-page textarea,.internal-page button{box-sizing:border-box;border:1px solid var(--subtle-line);border-radius:6px;padding:11px 12px;background:#fff;color:var(--text-color);font:400 15px var(--body-font)}.internal-page textarea{min-height:130px;resize:vertical}.internal-page button{justify-self:start;background:var(--text-color);color:#fff;cursor:pointer}.internal-page button:hover{background:var(--accent-text)}
+.internal-page figure{margin:0}.internal-page figure img{display:block;width:100%;height:auto}.internal-page figcaption{margin-top:14px;color:var(--accent-text);font:18px var(--heading-font);text-align:center}
+@media(min-width:640px){.internal-page .source{grid-template-columns:210px 1fr;gap:22px}}

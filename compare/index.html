@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare supplier quotes | Ask Trade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f6;color:#122f32;font:15px/1.5 system-ui,sans-serif}
+main{max-width:820px;margin:auto;padding:26px 30px 56px}
+header,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #ccd7d4;padding-bottom:18px;margin-bottom:34px}
+a,button{color:#0b5855;font:inherit;cursor:pointer;text-underline-offset:4px}
+button{background:none;border:0;padding:8px 0;text-decoration:underline}
+.brand{font-size:21px;font-weight:650;letter-spacing:-1px;text-decoration:none}
+small{font:600 11px system-ui;letter-spacing:.16em;text-transform:uppercase;color:#21716c}
+h1{font:normal clamp(37px,6vw,60px)/1.1 Georgia;letter-spacing:-.048em;margin:8px 0 12px}
+p{margin:0 0 16px;color:#466160}
+.tools{margin:12px 0 4px;font-size:14px}.tools span{margin-right:auto}
+table{border-collapse:collapse;table-layout:fixed;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;width:31%;padding:6px 0 6px 12px;overflow-wrap:anywhere}
+th:first-child{width:38%;text-align:left;padding-left:0}
+thead th{padding-bottom:12px}tbody th{font-weight:450}
+input{background:white;color:inherit;width:100%;min-width:0;border:1px solid #cbd7d3;border-radius:6px;text-align:right;font:inherit;font-size:16px;padding:9px;appearance:textfield}
+input::-webkit-inner-spin-button{display:none}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid teal;outline-offset:2px}
+input:invalid{border-color:#a74c19}
+tfoot{border-top:1px solid #b6c8c5;font-weight:600}tfoot th,tfoot td{padding-top:15px}
+tbody tr:last-child>*{padding-bottom:18px}
+output{display:block;margin:20px 0 14px;padding:22px 24px;background:linear-gradient(110deg,#042431,#0a5353);color:white;border-radius:10px;font:normal clamp(22px,3.5vw,31px)/1.25 Georgia}
+.note,footer{font-size:13px;color:#486564}
+footer button{background:#104b49;color:white;text-decoration:none;padding:10px 19px;border-radius:24px}
+@media(max-width:550px){main{padding:18px 16px}body{font-size:14px}td,th{padding-left:6px}input{padding:9px 4px}header{margin-bottom:20px}tfoot{font-size:13px}.tools{gap:10px}}
+@media print{body{background:white}.tools button,footer button,header a:last-child{display:none}output{color:#052932;border:1px solid}main{padding:0}input{border:none}}
+</style></head>
+<body><main>
+<header><a class="brand" href="../">Ask Trade</a><a href="../trade-map/">Global Trade ↗</a></header>
+<small>Trade tools &nbsp; / &nbsp; Landed cost</small>
+<h1>Compare supplier quotes</h1>
+<p>Compare the same quantity delivered to the same destination. Enter each shipment’s total costs in Australian dollars. Leave out charges already included in the goods price.</p>
+<div class="tools"><span id="mode">Your figures · AUD</span><button id="example">Try an example</button><button id="clear">Clear</button></div>
+<table aria-label="Shipment costs in Australian dollars">
+<thead><tr><th scope="col">Cost per shipment</th><th scope="col">Supplier A</th><th scope="col">Supplier B</th></tr></thead>
+<tbody></tbody>
+<tfoot><tr><th scope="row">Estimated total</th><td>—</td><td>—</td></tr></tfoot>
+</table>
+<output aria-live="polite"></output>
+<p class="note">Only the amounts you enter are included. Blank extras count as zero. Add any applicable taxes, clearance fees or local delivery charges under other costs. Rates and duties aren’t looked up automatically.</p>
+<footer><span>Calculated in this tab. No login or upload.</span><button id="print" disabled>Print / Save PDF</button></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const rows=['Goods price','Freight','Insurance','Import duties','Other costs'];
+const example=[[10000,10500],[1800,850],[100,120],[400,420],[180,180]];
+const columns=[[],[]];
+const totals=document.querySelectorAll('tfoot td');
+const currency=new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD'});
+const money=cents=>currency.format(cents/100);
+for(const [i,label] of rows.entries()){
+  const row=$('tbody').insertRow();
+  const title=document.createElement('th');
+  title.scope='row';title.textContent=label;row.append(title);
+  columns.forEach((column,j)=>{
+    const field=document.createElement('input');
+    field.type='number';field.min='0';field.max='99999999999.99';field.step='0.01';
+    field.inputMode='decimal';field.autocomplete='off';field.placeholder=i?'0':'Enter';
+    field.setAttribute('aria-label','Supplier '+(j?'B':'A')+' '+label+' in AUD');
+    field.oninput=()=>update('Your figures');
+    row.insertCell().append(field);column.push(field);
+  });
+}
+function update(mode){
+  $('#mode').textContent=mode+' · AUD';
+  const invalid=columns.flat().some(f=>!f.validity.valid);
+  const values=columns.map((column,j)=>{
+    const sum=column.reduce((n,f)=>n+Math.round(Number(f.value)*100),0);
+    const filled=column[0].value!==''&&column.every(f=>f.validity.valid);
+    totals[j].textContent=filled?money(sum):'—';
+    return filled?sum:null;
+  });
+  const missing=values.includes(null);
+  const delta=values[0]-values[1];
+  $('output').textContent=invalid?'Use non-negative amounts below $100 billion with up to two decimal places.':
+    missing?'Enter both goods prices to compare shipments.':
+    delta===0?'Both shipments cost the same.':
+    'Supplier '+(delta<0?'A':'B')+' costs '+money(Math.abs(delta))+' less per shipment.';
+  $('#print').disabled=invalid||missing;
+}
+$('#example').onclick=()=>{
+  if(columns.flat().some(f=>f.value)&&!confirm('Replace the current figures with an example?'))return;
+  columns.forEach((col,j)=>col.forEach((f,i)=>f.value=example[i][j]));
+  update('Illustrative example');
+};
+$('#clear').onclick=()=>{
+  columns.flat().forEach(f=>f.value='');update('Your figures');columns[0][0].focus();
+};
+$('#print').onclick=()=>window.print();
+update('Your figures');
+</script></body></html>
