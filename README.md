@@ -2,7 +2,7 @@
 
 [Visit the Ask Trade website](https://tkdevops-commit.github.io/ask-trade-preview/?v=intro-CJHGSD_6)
 
-Ask Trade is an interactive platform for exploring global trade, infrastructure and supply chains. This repository hosts the public preview so visitors can follow development and try features as they become available.
+Ask Trade is an interactive platform for exploring global trade, infrastructure and supply chains. This repository hosts the public preview so visitors can follow development and try features as they become available
 
 ## Try the map
 
