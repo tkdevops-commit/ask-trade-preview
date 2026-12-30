@@ -1,12 +1,12 @@
 # AskTrade
 
-[Visit the AskTrade website](https://tkdevops-commit.github.io/ask-trade-preview/trade-map/?view=globe&v=2f9e552) · [Watch the opening film](https://tkdevops-commit.github.io/ask-trade-preview/?v=2f9e552)
+[Visit the AskTrade website](https://tkdevops-commit.github.io/ask-trade-preview/)
 
 AskTrade is an interactive platform for exploring global trade, infrastructure and supply chains. This repository hosts the public preview so visitors can follow development and try features as they become available.
 
 ## Try the map
 
-Open [Global Trade](https://tkdevops-commit.github.io/ask-trade-preview/trade-map/?view=globe&v=2f9e552) and select one agent for a direct answer or two for a discussion. With two agents selected, choose **▶ Scripted example** to watch the debate. Try **Australia** to highlight a country or **iron ore** to explore reported exporters in 2024.
+At the globe, select one agent for a direct answer or two for a discussion. With two agents selected, choose **▶ Scripted example** to watch the debate. Try **Australia** to highlight a country or **iron ore** to explore reported exporters in 2024.
 
 The public preview uses scripted AI examples. It does not connect to live model APIs. The animated routes are illustrative.
 
