@@ -1,8 +1,8 @@
-# Ask Trade
+# AskTrade
 
-[Visit the Ask Trade website](https://tkdevops-commit.github.io/ask-trade-preview/?v=intro-B9PHIpAX)
+[Visit the AskTrade website](https://tkdevops-commit.github.io/ask-trade-preview/?v=intro-B9PHIpAX)
 
-Ask Trade is an interactive platform for exploring global trade, infrastructure and supply chains. This repository hosts the public preview so visitors can follow development and try features as they become available
+AskTrade is an interactive platform for exploring global trade, infrastructure and supply chains. This repository hosts the public preview so visitors can follow development and try features as they become available
 
 ## Try the map
 
@@ -16,4 +16,4 @@ This repository contains the files visitors’ browsers need to display the webs
 
 The development repository is private. Unpublished research, internal databases, AI agent development and proprietary verification methods are kept separate from this public preview.
 
-Public access to the preview does not grant a licence to reuse Ask Trade’s original work. Third-party assets and data remain subject to their respective terms.
+Public access to the preview does not grant a licence to reuse AskTrade’s original work. Third-party assets and data remain subject to their respective terms.
