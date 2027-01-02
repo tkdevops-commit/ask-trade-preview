@@ -1,6 +1,6 @@
 # AskTrade
 
-[Visit the AskTrade website](https://tkdevops-commit.github.io/ask-trade-preview/?v=DWRekqs_)
+[Visit the AskTrade website](https://tkdevops-commit.github.io/ask-trade-preview/?v=fb13f6f)
 
 AskTrade is an interactive platform for exploring global trade, infrastructure and supply chains. This repository hosts the public preview so visitors can follow development and try features as they become available
 
